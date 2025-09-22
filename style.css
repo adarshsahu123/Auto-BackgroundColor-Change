@@ -1,0 +1,90 @@
+ body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background: black;
+      overflow: hidden;
+      font-family: "Courier New", monospace;
+      position: relative;
+    }
+
+    /* Hacker box */
+    .hacker-box {
+      border: 2px solid rgba(0, 255, 136, 0.6);
+      padding: 30px 50px;
+      border-radius: 15px;
+      backdrop-filter: blur(4px);
+      background: rgba(0, 0, 0, 0.2);
+      box-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
+      text-align: center;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { box-shadow: 0 0 10px rgba(0,255,136,0.3); }
+      to { box-shadow: 0 0 25px rgba(0,255,136,0.8); }
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 25px;
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding: 10px 20px;
+      border: 2px solid #00ff88; /* border on text */
+      display: inline-block;
+      border-radius: 10px;
+      text-shadow: 0 0 10px #00ff88, 0 0 20px #00ff88;
+      box-shadow: 0 0 20px rgba(0, 255, 136, 0.6);
+    }
+
+    button {
+      background: transparent;
+      border: 3px solid #00ff88;
+      color: #00ff88;
+      padding: 15px 40px;
+      margin: 15px;
+      font-size: 1.4rem;
+      font-family: "Orbitron", "Courier New", monospace; /* Stylish hacker font */
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+      text-transform: uppercase;
+      position: relative;
+      overflow: hidden;
+      letter-spacing: 2px;
+    }
+
+    button::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 0, 200, 0.5), transparent);
+      transition: 0.5s;
+    }
+
+    button:hover::before {
+      left: 100%;
+    }
+
+    button:hover {
+      background: rgba(0, 255, 136, 0.15);
+      box-shadow: 0 0 20px #00ff88, 0 0 40px #00ff88;
+      transform: scale(1.05);
+    }
+
+    /* Matrix Rain */
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+    }
